@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlinkLife as Mindvalley's Compounding Growth Engine — v3</title>
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --ink: #0f1419;
+    --ink-soft: #3a4047;
+    --muted: #6b7280;
+    --accent: #d97757;
+    --accent-soft: #f5e6dd;
+    --accent-deep: #b04a2d;
+    --line: #e6e1d8;
+    --card: #ffffff;
+    --good: #2f8a3e;
+    --warn: #b45309;
+    --indigo: #4f46e5;
+    --indigo-soft: #eef2ff;
+    --teal: #0d9488;
+    --teal-soft: #ccfbf1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 80px 32px; }
+  header.hero {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 56px;
+    margin-bottom: 64px;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-family: 'Charter', 'Georgia', serif;
+    font-size: 58px;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  .lede {
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    max-width: 760px;
+    font-weight: 400;
+  }
+  .meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .meta strong { color: var(--ink); font-weight: 600; }
+
+  /* v3 changes box */
+  .changelog {
+    background: var(--ink);
+    color: white;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-top: 40px;
+  }
+  .changelog .cl-title {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+  }
+  .changelog h3 {
+    color: white;
+    font-size: 18px;
+    margin: 0 0 12px 0;
+    font-family: 'Charter', 'Georgia', serif;
+  }
+  .changelog ul { list-style: none; padding: 0; margin: 0; }
+  .changelog li {
+    color: rgba(255,255,255,0.85);
+    padding: 6px 0;
+    font-size: 14px;
+    padding-left: 20px;
+    position: relative;
+  }
+  .changelog li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+  .changelog li strong { color: white; }
+
+  /* Table of contents */
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-top: 24px;
+  }
+  .toc .toc-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .toc ol { list-style: none; padding: 0; counter-reset: tocnum; }
+  .toc li {
+    counter-increment: tocnum;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 15px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .toc li:last-child { border-bottom: none; }
+  .toc li::before {
+    content: counter(tocnum, decimal-leading-zero);
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+  }
+  .toc a { color: var(--ink-soft); text-decoration: none; }
+  .toc a:hover { color: var(--accent); }
+
+  section { margin-bottom: 96px; }
+  h2 {
+    font-family: 'Charter', 'Georgia', serif;
+    font-size: 36px;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  h2 .num {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    vertical-align: middle;
+    margin-right: 14px;
+    padding: 4px 10px;
+    background: var(--accent-soft);
+    border-radius: 100px;
+    letter-spacing: 0.08em;
+  }
+  .section-subtitle {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 32px;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  p { margin-bottom: 16px; color: var(--ink-soft); }
+  p strong { color: var(--ink); font-weight: 600; }
+  ul, ol { margin: 12px 0 20px 0; padding-left: 22px; }
+  li { margin-bottom: 10px; color: var(--ink-soft); }
+  li strong { color: var(--ink); }
+  code {
+    font-family: 'SF Mono', 'Monaco', monospace;
+    font-size: 0.9em;
+    background: #faf7f2;
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: var(--accent-deep);
+  }
+
+  .callout {
+    background: var(--card);
+    border-left: 3px solid var(--accent);
+    padding: 24px 28px;
+    margin: 24px 0;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout .label {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .callout.dark {
+    background: var(--ink);
+    border-left-color: var(--accent);
+    color: white;
+  }
+  .callout.dark p { color: rgba(255,255,255,0.85); }
+  .callout.dark p strong { color: white; }
+  .callout.decision {
+    background: #fff8e6;
+    border-left-color: var(--warn);
+  }
+  .callout.decision .label { color: var(--warn); }
+
+  .outcomes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .outcome-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .outcome-card .stat {
+    font-family: 'Charter', 'Georgia', serif;
+    font-size: 38px;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .outcome-card .label {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .outcome-card .desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+    line-height: 1.45;
+  }
+
+  .diagram {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 40px 24px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .diagram svg { max-width: 100%; height: auto; }
+  .diagram .caption {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  th, td {
+    text-align: left;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  th {
+    background: #faf7f2;
+    font-weight: 600;
+    color: var(--ink);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  tr:last-child td { border-bottom: none; }
+  td .tier-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tier-1 { background: #f3f4f6; color: #6b7280; }
+  .tier-2 { background: #e6f0ff; color: #2563eb; }
+  .tier-3 { background: var(--accent-soft); color: var(--accent); }
+
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+  .feature h3 {
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .feature-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    background: var(--accent);
+    color: white;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .feature p:last-child { margin-bottom: 0; }
+  .feature .why {
+    font-size: 14px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-top: 12px;
+  }
+  .feature .why strong { color: var(--ink-soft); }
+  .feature .team-note {
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-top: 12px;
+  }
+  .feature .team-note strong {
+    color: var(--teal);
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .play {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--indigo);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+  .play .play-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .play .play-title {
+    font-family: 'Charter', 'Georgia', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .play .play-tag {
+    background: var(--indigo-soft);
+    color: var(--indigo);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .play .play-num {
+    font-family: 'Charter', 'Georgia', serif;
+    color: var(--indigo);
+    font-size: 14px;
+    font-weight: 600;
+    margin-right: 8px;
+    vertical-align: top;
+  }
+  .play .play-block { margin-top: 14px; font-size: 15px; }
+  .play .play-block-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--indigo);
+    margin-bottom: 4px;
+  }
+  .play .play-block p { font-size: 15px; margin-bottom: 0; }
+
+  .priority-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .priority-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+  }
+  .priority-card .rank {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .priority-card .pri-title {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .priority-card .pri-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 32px 0;
+  }
+  .flow-step {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px 14px;
+    text-align: center;
+    position: relative;
+    font-size: 13px;
+  }
+  .flow-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 18px;
+    z-index: 2;
+  }
+  .flow-step .step-num {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .flow-step .step-title {
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .flow-step .step-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  /* Page mockup */
+  .mockup {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 32px;
+    margin: 32px 0;
+    font-family: 'Inter', sans-serif;
+  }
+  .mockup-header { margin-bottom: 16px; }
+  .mockup-header .mockup-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+  .mockup-header h4 {
+    font-family: 'Charter', 'Georgia', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 4px;
+    color: var(--ink);
+  }
+  .mockup .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+  .mockup .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e6e1d8;
+  }
+  .mockup .url {
+    font-family: 'SF Mono', 'Monaco', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 12px;
+    padding: 4px 12px;
+    background: #faf7f2;
+    border-radius: 4px;
+  }
+  .mockup-content { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; }
+  .mockup .article-title {
+    font-family: 'Charter', 'Georgia', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .mockup .article-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mockup .article-meta .avatar {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+    border-radius: 50%;
+  }
+  .mockup .article-body { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+  .mockup .article-body p { margin-bottom: 10px; font-size: 13px; }
+  .mockup .skeleton-line {
+    height: 8px;
+    background: #f0ebe1;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .mockup .skeleton-line.short { width: 60%; }
+  .mockup .sidebar-card {
+    background: #faf7f2;
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .mockup .sidebar-card .card-title {
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .mockup .sidebar-card .cta {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 12px;
+    background: var(--accent);
+    color: white;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .mockup .footer-cta {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .mockup .footer-cta strong { color: var(--ink); }
+  .mockup .footer-cta .btn {
+    display: inline-block;
+    margin-left: 12px;
+    padding: 8px 16px;
+    background: var(--ink);
+    color: white;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .annotation {
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* Profile page mockup */
+  .profile-mockup .profile-hero {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
+  }
+  .profile-mockup .profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+    flex-shrink: 0;
+  }
+  .profile-mockup .profile-info h5 {
+    font-family: 'Charter', 'Georgia', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .profile-mockup .profile-info .creds {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .profile-mockup .profile-info .leaderboard {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 100px;
+    display: inline-block;
+  }
+  .profile-mockup .profile-follow {
+    margin-left: auto;
+    background: var(--ink);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .profile-mockup .outcome-section {
+    margin-bottom: 16px;
+  }
+  .profile-mockup .outcome-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .profile-mockup .outcome-title .hub-tag {
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 100px;
+  }
+  .profile-mockup .page-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+  .profile-mockup .page-row:hover { background: #faf7f2; }
+  .profile-mockup .page-row .meta {
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .profile-mockup .page-row .indexed {
+    background: #e6f0ff;
+    color: #2563eb;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 100px;
+    margin-right: 6px;
+  }
+  .profile-mockup .page-row .private {
+    background: #f3f4f6;
+    color: #6b7280;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 100px;
+    margin-right: 6px;
+  }
+
+  /* Pricing table */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .pricing-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .pricing-card.featured {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+  .pricing-card.featured .price-tier,
+  .pricing-card.featured .price-amount,
+  .pricing-card.featured .price-features { color: white; }
+  .pricing-card.featured .price-features li { color: rgba(255,255,255,0.8); }
+  .pricing-card.featured .price-features li::before { color: var(--accent); }
+  .pricing-card .price-tier {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .pricing-card .price-name {
+    font-family: 'Charter', 'Georgia', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .pricing-card.featured .price-name { color: white; }
+  .pricing-card .price-amount {
+    font-family: 'Charter', 'Georgia', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .pricing-card .price-period {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .pricing-card .price-features {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    font-size: 12px;
+    margin: 0;
+  }
+  .pricing-card .price-features li {
+    padding: 4px 0 4px 18px;
+    position: relative;
+    color: var(--ink-soft);
+    margin-bottom: 0;
+  }
+  .pricing-card .price-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--good);
+    font-weight: 700;
+  }
+
+  /* ICP avatars */
+  .icp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .icp-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .icp-card.primary {
+    border-left: 4px solid var(--accent);
+  }
+  .icp-card .icp-rank {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .icp-card .icp-name {
+    font-family: 'Charter', 'Georgia', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .icp-card .icp-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* Metrics */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .metric-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px 22px;
+  }
+  .metric-card .metric-name {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .metric-card .metric-title {
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+  .metric-card .metric-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+  .metric-card .target {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .metric-card .target strong { color: var(--good); font-weight: 700; }
+
+  .north-star {
+    background: var(--ink);
+    color: white;
+    border-radius: 12px;
+    padding: 40px 32px;
+    margin-top: 32px;
+    text-align: center;
+  }
+  .north-star .eyebrow { color: var(--accent); }
+  .north-star .ns-stat {
+    font-family: 'Charter', 'Georgia', serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: white;
+    margin: 12px 0;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .north-star .ns-label { color: rgba(255,255,255,0.7); font-size: 16px; max-width: 540px; margin: 0 auto; }
+
+  .spine {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 32px;
+    margin: 32px 0;
+  }
+  .spine-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 20px;
+    align-items: start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .spine-row:last-child { border-bottom: none; }
+  .spine-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    padding-top: 3px;
+  }
+  .spine-content { font-size: 15px; color: var(--ink-soft); }
+  .spine-content strong { color: var(--ink); }
+
+  footer.end {
+    border-top: 1px solid var(--line);
+    margin-top: 80px;
+    padding-top: 32px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 48px 20px; }
+    h1 { font-size: 38px; }
+    h2 { font-size: 26px; }
+    .lede { font-size: 18px; }
+    .outcomes, .metrics, .priority-list, .pricing-grid, .icp-grid { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .flow-step:not(:last-child)::after {
+      content: '↓';
+      right: 50%;
+      top: auto;
+      bottom: -14px;
+      transform: translateX(50%);
+    }
+    .mockup-content { grid-template-columns: 1fr; }
+    .spine-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Strategic Proposal · v3 · Updated with Team Feedback</div>
+  <h1>BlinkLife as Mindvalley's compounding growth engine.</h1>
+  <p class="lede">An integrated strategy to turn BlinkLife into Mindvalley's largest organic acquisition channel — built on a public-publishing foundation, surrounded by six compounding loops that no competitor can replicate. Designed for the 2026 dual-search world: Google + AI engines.</p>
+  <div class="meta">
+    <div><strong>From</strong> Marisha</div>
+    <div><strong>v3</strong> June 2026 — Post team review (Daniel, Jaideep, Rafay)</div>
+  </div>
+
+  <div class="changelog">
+    <div class="cl-title">What changed in v3</div>
+    <h3>Decisions and refinements from the SEO/AEO meeting</h3>
+    <ul>
+      <li><strong>URL architecture flipped</strong> from subdomain → subfolder. Outcome-based: <code style="background:rgba(255,255,255,0.1);color:#f5e6dd;">blinklife.com/marisha/running-optimized</code></li>
+      <li><strong>Hub model expanded</strong> — browsable, Quora-style search inside hubs + contributor leaderboards (Rafay = #1 in running)</li>
+      <li><strong>Per-page publish toggle</strong> made explicit — users choose what's public, what stays private</li>
+      <li><strong>Designed-page templates</strong> added as a principle — pages are designed experiences, not raw AI dumps</li>
+      <li><strong>Play 01 (Creator Unlock) made concrete</strong> — BlinkLife embedded INSIDE Lifebook, Manifesting Quest, etc. + community-manager activation</li>
+      <li><strong>New section: Launch Strategy & ICP</strong> — entrepreneurs first, 50 MV authors as seed, avatar-specific landing pages</li>
+      <li><strong>New section: Pricing & Monetization</strong> — handles AI COGS concern, tiered free-to-paid model, separate-subscription architecture decision</li>
+      <li><strong>New profile-page mockup</strong> — the shareable output Daniel asked about</li>
+    </ul>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">In this document</div>
+    <ol>
+      <li><a href="#vision">The vision in one paragraph</a></li>
+      <li><a href="#why">Why now — the 2026 dual-search window</a></li>
+      <li><a href="#outcomes">What this can result in</a></li>
+      <li><a href="#architecture">Strategic architecture — 8 principles</a></li>
+      <li><a href="#core">The core build — 6 product features</a></li>
+      <li><a href="#plays">Expansion plays — 6 compounding loops</a></li>
+      <li><a href="#launch">Launch strategy & ICP</a></li>
+      <li><a href="#pricing">Pricing & monetization</a></li>
+      <li><a href="#execution">How it executes — user journey</a></li>
+      <li><a href="#mockup">What it looks like — reference pages</a></li>
+      <li><a href="#metrics">Core metrics</a></li>
+    </ol>
+  </div>
+</header>
+
+<section id="vision">
+  <h2><span class="num">01</span>The Vision</h2>
+  <p class="section-subtitle">One paragraph, one strategy.</p>
+  <p>BlinkLife becomes the public-publishing layer for everyone in the Mindvalley universe — every coach, founder, teacher, and student. The act of using the product (capturing knowledge, building protocols, processing meetings, journaling progress) <em>is</em> the act of generating SEO and AI-citation assets. Each public page acquires new users via two CTAs — follow the creator, or start your own BlinkLife. Six expansion loops compound on top of this foundation: pre-existing creator supply from 1M+ MV alumni, AI-engine optimization, a Q&A surface, personal AI agents per creator, public protocol journals, and an annual open-data research drop. The combined system is engineered for the new dual-search era, where Mindvalley must be the canonical answer on both Google and inside ChatGPT/Perplexity/Claude.</p>
+
+  <div class="spine">
+    <div class="spine-row">
+      <div class="spine-label">Foundation</div>
+      <div class="spine-content">Public-publishing platform with subfolder architecture, per-page publish toggle, quality gate, author entity, hub leaderboards, designed-page templates, dual-CTA growth loop.</div>
+    </div>
+    <div class="spine-row">
+      <div class="spine-label">Loop 1</div>
+      <div class="spine-content"><strong>1M-Creator Unlock</strong> — embed BlinkLife INTO MV programs (Lifebook, Manifesting Quest). Community managers activate. Day-one creator supply at scale.</div>
+    </div>
+    <div class="spine-row">
+      <div class="spine-label">Loop 2</div>
+      <div class="spine-content"><strong>GEO</strong> — Generative Engine Optimization for ChatGPT, Perplexity, Claude, Gemini, AI Overviews.</div>
+    </div>
+    <div class="spine-row">
+      <div class="spine-label">Loop 3</div>
+      <div class="spine-content"><strong>Ask BlinkLife</strong> — Q&A surface that captures the traffic vacating Quora.</div>
+    </div>
+    <div class="spine-row">
+      <div class="spine-label">Loop 4</div>
+      <div class="spine-content"><strong>Chat with Creator</strong> — personal AI agents per creator. The conversation is the conversion.</div>
+    </div>
+    <div class="spine-row">
+      <div class="spine-label">Loop 5</div>
+      <div class="spine-content"><strong>Public Protocols & Journals</strong> — Bryan-Johnson-style live, dated, photographed creator journals.</div>
+    </div>
+    <div class="spine-row">
+      <div class="spine-label">Loop 6</div>
+      <div class="spine-content"><strong>The Mindvalley Index</strong> — annual open dataset; brand authority + AI training-data seed.</div>
+    </div>
+  </div>
+
+  <div class="callout dark">
+    <div class="label" style="color: var(--accent);">The bet in one line</div>
+    <p>The product becomes its own acquisition channel. Every Mindvalley student, coach, and teacher becomes a public knowledge node. Mindvalley becomes the canonical source of personal-development knowledge across both Google and the AI engines.</p>
+  </div>
+</section>
+
+<section id="why">
+  <h2><span class="num">02</span>Why Now</h2>
+  <p class="section-subtitle">The 2026 dual-search window — and why it closes fast.</p>
+
+  <h3>1. Search is splitting in two — and we can win both</h3>
+  <p>Forty percent of informational searches now happen inside ChatGPT, Perplexity, Claude, Gemini, or Google's AI Overviews. The brands that become canonical AI-cited sources right now will own those answers for years, because facts baked into training cycles persist. Google is no longer the only game — but it's still the larger game. Mindvalley must win both, with one integrated content strategy.</p>
+
+  <h3>2. Google's 2026 updates killed the naïve version of this — and rewarded what we're built for</h3>
+  <p>Between March 2024 and May 2026, Google rolled out three major updates (Scaled Content Abuse, Site Reputation Abuse, March 2026 Core) that deindexed AI-content farms and generic UGC platforms within 6–8 weeks. The same updates explicitly <em>reward</em> what we are uniquely positioned to build: experience-led, author-attributed, original content from real practitioners.</p>
+
+  <h3>3. Quora is dying — there's $500M+ of search traffic redistributing</h3>
+  <p>Quora has lost ~70% of its traffic since 2023 due to AI slop. That traffic doesn't disappear — it redistributes to whatever replaces it. Mindvalley has the credentialed experts to fill the gap.</p>
+
+  <h3>4. Cash priority alignment</h3>
+  <p>Mindvalley's #1 Q2 2026 priority is cash and runway. Organic acquisition replaces paid spend. Every public page becomes a permanent asset. This is the highest-leverage budget reallocation available.</p>
+
+  <h3>5. Cross-product flywheel</h3>
+  <p>BlinkLife SEO drives Vibrantly signups, MV Course discovery, and brand authority. A coach publishing on BlinkLife is effectively marketing the entire Mindvalley ecosystem.</p>
+
+  <div class="callout">
+    <div class="label">Window</div>
+    <p>The brands that establish topical authority across Google + AI engines in the next 12 months will own these search categories for the next decade. We are uniquely positioned. The window is open <em>now</em>.</p>
+  </div>
+</section>
+
+<section id="outcomes">
+  <h2><span class="num">03</span>What This Can Result In</h2>
+  <p class="section-subtitle">Modeling against comparable UGC-SEO platforms in their first 24 months, with the expansion loops factored in.</p>
+  <div class="outcomes">
+    <div class="outcome-card">
+      <div class="stat">40%</div>
+      <div class="label">of BlinkLife signups from organic + AI search</div>
+      <div class="desc">Within 12 months. Organic becomes the dominant acquisition channel.</div>
+    </div>
+    <div class="outcome-card">
+      <div class="stat">$0</div>
+      <div class="label">CAC for organic-attributed signups</div>
+      <div class="desc">Marginal cost of acquisition approaches zero. Margin profile transforms.</div>
+    </div>
+    <div class="outcome-card">
+      <div class="stat">10M+</div>
+      <div class="label">monthly organic sessions by Month 18</div>
+      <div class="desc">Conservative: 50 seed pages → 500 → 5,000 published, ~200 sessions/page/month.</div>
+    </div>
+    <div class="outcome-card">
+      <div class="stat">100K+</div>
+      <div class="label">AI-engine citations per year</div>
+      <div class="desc">Mindvalley becomes a top-cited source inside ChatGPT, Perplexity, and Claude.</div>
+    </div>
+    <div class="outcome-card">
+      <div class="stat">5x</div>
+      <div class="label">lift in BlinkLife paid retention</div>
+      <div class="desc">Users who publish have stronger product attachment. Public output = personal investment.</div>
+    </div>
+    <div class="outcome-card">
+      <div class="stat">$0 → $100M</div>
+      <div class="label">addressable acquisition channel</div>
+      <div class="desc">At scale, rivals our paid spend in total signups generated — without any marketing budget.</div>
+    </div>
+  </div>
+</section>
+
+<section id="architecture">
+  <h2><span class="num">04</span>Strategic Architecture</h2>
+  <p class="section-subtitle">Eight principles that govern every build decision.</p>
+
+  <h3>Principle 1 — Subfolder architecture with outcome-based URLs</h3>
+  <p>Public pages live under the main domain: <code>blinklife.com/&lt;username&gt;/&lt;outcome-slug&gt;</code> (e.g., <code>blinklife.com/rafay/running-optimized</code>). LinkedIn/X mental model. One shareable profile URL per creator. Domain authority concentrates on the main brand. Outcome-based slugs because nobody searches for "Rafay's transformation" — they search for the outcome ("how to optimize running"), which is what we want to rank for.</p>
+  <p><strong>Upgrade path:</strong> Power+/Studio tier users can map their own domain (<code>rafay.com</code>) onto their BlinkLife — same Substack/Notion/Beehiiv custom-domain pattern.</p>
+
+  <h3>Principle 2 — Tiered indexation, not open publishing</h3>
+  <p>Not every public page gets indexed by Google. Pages are tiered by quality signal. Most sit at Tier 1 (shareable, but invisible to search) and only earn indexation when they demonstrate substance.</p>
+
+  <h3>Principle 3 — User decides what's public, page-by-page</h3>
+  <p>Each page has a toggle: private (working draft), public (shareable by link), publicly indexed (Tier 2+). The user, not the platform, decides what enters the public domain. Internal coaching notes, half-formed thoughts, and client-specific work can stay private. The polished frameworks and finished work get published.</p>
+
+  <h3>Principle 4 — Designed experience, not raw AI dump</h3>
+  <p>Every published page is a designed experience — a template with structure, visual hierarchy, callouts, embedded media. Not a copy-paste from ChatGPT. Templates ensure consistent quality, faster authoring, and a professional brand surface. Each MV pathway gets its own template language (a longevity protocol looks different from a manifesting framework).</p>
+
+  <h3>Principle 5 — Experience-first content, not AI-first</h3>
+  <p>Every public page must contain at least one piece of information that cannot be replicated by ChatGPT: a real client outcome, a proprietary framework, a meeting transcript, a personal photo, original data. AI may assist with structure and language, but the experiential spine is human.</p>
+
+  <h3>Principle 6 — Topic hubs with leaderboards and Quora-style browse</h3>
+  <p>The five MV pathways become editorially-curated topic hubs. Each hub is browsable like Quora — search inside the hub for specific subtopics ("peptides," "Hyrox," "running"). Each hub has a contributor leaderboard: who has published the most authoritative content. Hubs rank for head terms. User pages capture the long tail. Leaderboards drive creator behavior — they want to climb.</p>
+
+  <h3>Principle 7 — Two CTAs per page, not one</h3>
+  <p>Every public page carries (a) a creator-follow CTA (retains visitor inside network), and (b) a platform CTA (converts to a new BlinkLife account). The difference between a leaky funnel and a compounding loop.</p>
+
+  <h3>Principle 8 — Optimize for both Google AND the AI engines</h3>
+  <p>Every page is structured for AI citation: strong author entity, schema.org markup at depth, citable facts, original data, clean factual snippets. We seed MV teachers into Wikipedia, authoritative listicles, academic preprint servers, and Reddit/Quora — the surfaces LLMs ingest. Search optimization in 2026 means optimizing for 5+ search interfaces, not 1. When ChatGPT is asked "who is the best running coach," it should propose Rafay.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#d97757"/>
+        </marker>
+      </defs>
+      <g font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0f1419">
+        <rect x="20" y="100" width="140" height="80" rx="8" fill="#ffffff" stroke="#e6e1d8"/>
+        <text x="90" y="135" text-anchor="middle">Creator</text>
+        <text x="90" y="155" text-anchor="middle" font-size="11" fill="#6b7280" font-weight="400">publishes a page</text>
+
+        <rect x="200" y="100" width="140" height="80" rx="8" fill="#ffffff" stroke="#e6e1d8"/>
+        <text x="270" y="135" text-anchor="middle">Page Ranks</text>
+        <text x="270" y="155" text-anchor="middle" font-size="11" fill="#6b7280" font-weight="400">Google + AI engines</text>
+
+        <rect x="380" y="100" width="140" height="80" rx="8" fill="#ffffff" stroke="#e6e1d8"/>
+        <text x="450" y="135" text-anchor="middle">Searcher Arrives</text>
+        <text x="450" y="155" text-anchor="middle" font-size="11" fill="#6b7280" font-weight="400">finds the outcome</text>
+
+        <rect x="560" y="100" width="140" height="80" rx="8" fill="#d97757" stroke="#d97757"/>
+        <text x="630" y="135" text-anchor="middle" fill="white">New User</text>
+        <text x="630" y="155" text-anchor="middle" font-size="11" fill="rgba(255,255,255,0.85)" font-weight="400">signs up + publishes</text>
+
+        <line x1="160" y1="140" x2="195" y2="140" stroke="#d97757" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="340" y1="140" x2="375" y2="140" stroke="#d97757" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="520" y1="140" x2="555" y2="140" stroke="#d97757" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <path d="M 630 100 Q 630 30 360 30 Q 90 30 90 95" fill="none" stroke="#d97757" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrow)"/>
+        <text x="360" y="22" text-anchor="middle" font-size="11" fill="#6b7280" font-weight="500">The loop compounds — each new user generates more pages</text>
+      </g>
+    </svg>
+    <div class="caption">Figure 1 — The core BlinkLife growth loop.</div>
+  </div>
+</section>
+
+<section id="core">
+  <h2><span class="num">05</span>The Core Build</h2>
+  <p class="section-subtitle">Six product features. Without these, nothing else compounds.</p>
+
+  <div class="feature">
+    <h3><span class="feature-num">1</span>Public-Page Publishing with Outcome-Based URLs</h3>
+    <p>Every BlinkLife user gets a profile at <code>blinklife.com/&lt;username&gt;</code>. Each published page lives at <code>blinklife.com/&lt;username&gt;/&lt;outcome-slug&gt;</code>. Notes, frameworks, protocols, and curated pages can be toggled public/private. Public pages render with creator-branded layout, schema.org markup, and proper Open Graph metadata. Paid-tier users can map a custom domain onto their profile.</p>
+    <div class="team-note">
+      <strong>Updated from v2</strong>
+      Switched from subdomain (<code>marisha.blinklife.com</code>) to subfolder (<code>blinklife.com/marisha</code>) — Daniel's call on engineering complexity + Rafay's outcome-URL insight. Domain authority now concentrates on main brand.
+    </div>
+  </div>
+
+  <div class="feature">
+    <h3><span class="feature-num">2</span>Per-Page Publish Toggle + Three-Tier Indexation Gate</h3>
+    <p>Two controls per page. The user toggles <em>public/private</em>. The system controls <em>indexed/noindex</em> via the quality gate.</p>
+    <table>
+      <thead>
+        <tr><th>State</th><th>Visible to</th><th>Trigger</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="tier-pill tier-1">Private</span></td><td>Creator only</td><td>Default — drafts, internal notes</td></tr>
+        <tr><td><span class="tier-pill tier-1">Public (Tier 1)</span></td><td>Anyone with link, but <code>noindex</code></td><td>Creator toggles public — shareable but invisible to Google</td></tr>
+        <tr><td><span class="tier-pill tier-2">Tier 2</span></td><td>Indexed on Google + AI</td><td>Passes automated quality gate</td></tr>
+        <tr><td><span class="tier-pill tier-3">Tier 3</span></td><td>Featured in hub, internally linked</td><td>Editorially promoted</td></tr>
+      </tbody>
+    </table>
+    <div class="team-note">
+      <strong>Team feedback</strong>
+      Made the per-page toggle explicit — "there might be certain pages I want to publish and some I don't" (Daniel). Solved with a checkbox per page.
+    </div>
+  </div>
+
+  <div class="feature">
+    <h3><span class="feature-num">3</span>Designed-Page Templates + Quality Gate Automation</h3>
+    <p>Each published page is rendered through a designed template — not a raw text dump. Templates are pathway-specific (longevity protocol template, manifesting framework template, journal-day template, etc.). Templates include structured sections, callout blocks, embeddable media, schema.org markup, and CTA placement.</p>
+    <p>An automated quality gate runs before promotion to Tier 2: minimum substance, originality score, author entity completeness, one irreplaceable element. Creators see a transparent checklist UI.</p>
+    <div class="team-note">
+      <strong>Team feedback</strong>
+      "Pages have to be designed as an experience, not just taking ChatGPT and pasting it" (Rafay). Templates make quality scalable without manual review.
+    </div>
+  </div>
+
+  <div class="feature">
+    <h3><span class="feature-num">4</span>Author Entity & Public Profile</h3>
+    <p>Rich author profile at <code>blinklife.com/&lt;username&gt;</code>: photo, bio, credentials, verified LinkedIn, all published pages grouped by outcome, hub leaderboard positions, follower count, schema.org/Person markup.</p>
+    <p>The profile page IS the shareable output — one URL contains the creator's entire body of public work, organized by outcome.</p>
+    <div class="team-note">
+      <strong>Team feedback</strong>
+      "What is shareable, what is the output" (Daniel). The profile page answers this — see mockup in Section 10.
+    </div>
+  </div>
+
+  <div class="feature">
+    <h3><span class="feature-num">5</span>Topic Hubs with Leaderboards & Browse</h3>
+    <p>Five editorially-curated hubs (Longevity, Manifesting, Love & Family, Exponential Entrepreneur, Speaking & Authorship). Each hub is browsable like Quora — search and filter by subtopic ("peptides," "Hyrox training," "Q&A"). Each hub has a contributor leaderboard ranking creators by quality + volume.</p>
+    <p>Hub holders (e.g. Rafay = Running hub) are the public face of the hub. Other contributors feed into it. Leaderboards drive competitive contribution — creators want to rank.</p>
+    <div class="team-note">
+      <strong>Team feedback</strong>
+      "Like Quora — I can search for everything on peptides, Hyrox, running" (Rafay). Hub leaderboards added — "Rafay is #1 contributor for running."
+    </div>
+  </div>
+
+  <div class="feature">
+    <h3><span class="feature-num">6</span>Dual-CTA Growth Loop</h3>
+    <p>Every public page renders with two calls to action: <strong>creator-follow CTA</strong> (retains visitor inside network) and <strong>platform CTA</strong> ("Create your own BlinkLife"). Both A/B-testable. Attribution tracked from search referrer through to paid conversion.</p>
+    <p class="why"><strong>Why this matters →</strong> The loop only compounds if conversion through-rates are high enough. Without instrumented CTAs we cannot optimize, and the loop leaks.</p>
+  </div>
+</section>
+
+<section id="plays">
+  <h2><span class="num">06</span>The Expansion Plays</h2>
+  <p class="section-subtitle">Six compounding loops that amplify the core.</p>
+
+  <div class="play">
+    <div class="play-header">
+      <div class="play-title"><span class="play-num">01</span>The 1M-Creator Unlock — embedded inside MV programs</div>
+      <div class="play-tag">Supply-side</div>
+    </div>
+    <p>Don't acquire BlinkLife creators. Convert the existing Mindvalley alumni base — 1M+ students already paying us. <strong>Embed BlinkLife as the working layer INSIDE every MV program</strong> — not as a separate app users have to discover.</p>
+    <div class="play-block">
+      <div class="play-block-label">The mechanic</div>
+      <p>Lifebook exercises happen on BlinkLife. Manifesting Quest journaling happens on BlinkLife. The 6 Phase reflections happen on BlinkLife. Every MV student is automatically producing content as they do the work — they just choose what to make public. Community managers ask members: "Do today's exercise on BlinkLife, then share it in the community." Activation built into MV's existing engagement loops.</p>
+    </div>
+    <div class="play-block">
+      <div class="play-block-label">Why this is radical</div>
+      <p>No other UGC platform has this. We don't compete with Substack for writers — we already own a million people doing the work daily inside MV programs. On launch day, the library is not empty.</p>
+    </div>
+  </div>
+
+  <div class="play">
+    <div class="play-header">
+      <div class="play-title"><span class="play-num">02</span>GEO — Generative Engine Optimization</div>
+      <div class="play-tag">AI Search</div>
+    </div>
+    <p>Forty percent of informational searches happen inside ChatGPT, Perplexity, Claude, Gemini, AI Overviews. Get cited by the AI engines.</p>
+    <div class="play-block">
+      <div class="play-block-label">The mechanic</div>
+      <p>Structure every BlinkLife page for AI citation — strong author entity, schema.org markup, citable original data. Get MV experts into Wikipedia. Seed authoritative listicles. Submit MV transformation data to academic preprint servers. When ChatGPT is asked "who's the best running coach," it should propose Rafay.</p>
+    </div>
+    <div class="play-block">
+      <div class="play-block-label">Why this is radical</div>
+      <p>Almost nobody is optimizing for AI engines yet. Once facts are baked into a training cycle, they last for years.</p>
+    </div>
+  </div>
+
+  <div class="play">
+    <div class="play-header">
+      <div class="play-title"><span class="play-num">03</span>Ask BlinkLife — The Q&A Engine</div>
+      <div class="play-tag">Quora replacement</div>
+    </div>
+    <p>Quora lost ~70% of its traffic since 2023. $500M+ of search traffic is redistributing — to whoever fills the gap.</p>
+    <div class="play-block">
+      <div class="play-block-label">The mechanic</div>
+      <p>Q&A surface inside BlinkLife. MV experts answer questions in their domain. Each answer is a public page ranking for "how do I [thing]" queries. Expert badges, credentials, schema.org/QAPage. Examples: "How do I improve my HRV?" answered by Rafay. Boosts the expert's authority + drives traffic to them.</p>
+    </div>
+    <div class="play-block">
+      <div class="play-block-label">Why this is radical</div>
+      <p>Mindvalley has more credentialed practitioners per topic than any platform on earth. Quora can't match this.</p>
+    </div>
+  </div>
+
+  <div class="play">
+    <div class="play-header">
+      <div class="play-title"><span class="play-num">04</span>Chat with Creator — The AI Agent IS the CTA</div>
+      <div class="play-tag">Conversion</div>
+    </div>
+    <p>Every BlinkLife creator gets a personal AI agent trained on their public pages, books, podcasts, and (with consent) recorded sessions. Visitors converse instead of just reading.</p>
+    <div class="play-block">
+      <div class="play-block-label">The mechanic</div>
+      <p>Visitor lands on a page → sees "Ask Rafay anything" or "Chat with Dr. Sarah" → AI answers in creator's voice, references and links to other public pages → converts the visitor with: <em>"I built BlinkLife so I could give people answers like this — want your own?"</em></p>
+    </div>
+    <div class="play-block">
+      <div class="play-block-label">AI cost note</div>
+      <p>Live debate: AI inference is expensive (~$5 per meeting recording per team's recent analysis). Pricing model (Section 08) gates AI features to Pro+ tiers to align with COGS.</p>
+    </div>
+  </div>
+
+  <div class="play">
+    <div class="play-header">
+      <div class="play-title"><span class="play-num">05</span>Public Protocols & Live Journals</div>
+      <div class="play-tag">Bryan-Johnson-style</div>
+    </div>
+    <p>Bryan Johnson's blueprint is the most-searched longevity content of the past 24 months — and he's one person. Mindvalley has 50+ practitioners who could each run public, dated, photographed, data-backed protocols.</p>
+    <div class="play-block">
+      <div class="play-block-label">The mechanic</div>
+      <p>Live journals. "Day 47 of Rafay's 90-day running optimization. Here's the splits. Here's the recovery data. Here's the photo." Each day = a new page. Each protocol = 90+ SEO assets per creator. Captures "I tried X for 30/60/90 days" search category.</p>
+    </div>
+    <div class="play-block">
+      <div class="play-block-label">Why this is radical</div>
+      <p>AI can't fabricate live, dated, photographed reality. Daily updates create email/notification re-engagement loops.</p>
+    </div>
+  </div>
+
+  <div class="play">
+    <div class="play-header">
+      <div class="play-title"><span class="play-num">06</span>The Mindvalley Index — Open Research</div>
+      <div class="play-tag">Brand authority</div>
+    </div>
+    <p>Mindvalley sits on 25 years of transformation data. Release it as an open dataset on GitHub + arXiv annually.</p>
+    <div class="play-block">
+      <div class="play-block-label">The mechanic</div>
+      <p>Publish "The Mindvalley Transformation Index" annually. Real anonymized data. Researchers cite it. Bloomberg, NYT, Atlantic write about it. LLMs ingest it on the next training cycle. Every citation = a backlink + an authority signal + an AI-engine mention.</p>
+    </div>
+    <div class="play-block">
+      <div class="play-block-label">Why this is radical</div>
+      <p>No competitor has this data or willingness to share it. One annual release does more for brand authority than a year of paid PR.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top: 56px;">Priority order</h3>
+  <div class="priority-list">
+    <div class="priority-card">
+      <div class="rank">1</div>
+      <div class="pri-title">1M-Creator Unlock</div>
+      <div class="pri-desc">Embedded into MV programs. Day-one supply at scale.</div>
+    </div>
+    <div class="priority-card">
+      <div class="rank">2</div>
+      <div class="pri-title">GEO</div>
+      <div class="pri-desc">Bake into core build. Window closes fast.</div>
+    </div>
+    <div class="priority-card">
+      <div class="rank">3</div>
+      <div class="pri-title">Chat with Creator</div>
+      <div class="pri-desc">10x conversion lift potential — gated to Pro+ tier for COGS.</div>
+    </div>
+  </div>
+</section>
+
+<section id="launch">
+  <h2><span class="num">07</span>Launch Strategy & ICP</h2>
+  <p class="section-subtitle">Who we launch to, in what order, and what landing pages each avatar sees.</p>
+
+  <h3>Primary avatar: Entrepreneurs (Solopreneurs first)</h3>
+  <p>The first paid users should be entrepreneurs — specifically solopreneurs. A founder with a team delegates content creation; a solopreneur does it themselves. The pain (limited time, need to scale personal brand, build authority while running the business) maps perfectly to what BlinkLife solves.</p>
+
+  <div class="icp-grid">
+    <div class="icp-card primary">
+      <div class="icp-rank">Wave 1 · Primary</div>
+      <div class="icp-name">Solopreneurs</div>
+      <div class="icp-desc">Hook: "Free up time, scale your authority, get found by your ideal customers — without building a content team." Landing-page angle: freedom + speed + solving their biggest acquisition problem.</div>
+    </div>
+    <div class="icp-card">
+      <div class="icp-rank">Wave 2</div>
+      <div class="icp-name">Speakers</div>
+      <div class="icp-desc">Hook: "Turn your talks into frameworks." Custom landing page with speaker-specific use cases (talk-to-framework conversion, audience growth).</div>
+    </div>
+    <div class="icp-card">
+      <div class="icp-rank">Wave 2</div>
+      <div class="icp-name">Coaches</div>
+      <div class="icp-desc">Hook: "Publish your methodology, attract aligned clients." Coach-specific templates and methodology-publishing flows.</div>
+    </div>
+    <div class="icp-card">
+      <div class="icp-rank">Wave 3</div>
+      <div class="icp-name">Authors / Thought leaders</div>
+      <div class="icp-desc">Hook: "Where your research lives." Many MV authors already publish research on other platforms (Sean Wells, etc.) — bring them here.</div>
+    </div>
+  </div>
+
+  <h3>Seeding sequence</h3>
+  <ol>
+    <li><strong>Seed 50 MV speakers/authors</strong> with high-quality published content first. They set the tone for what "good" looks like on BlinkLife.</li>
+    <li><strong>Bring in 10K MV customers</strong> as free beta users. They observe the authors, mimic the format, start publishing themselves.</li>
+    <li><strong>Organic growth kicks in</strong> — published pages start ranking, new users sign up, the loop self-sustains.</li>
+  </ol>
+
+  <h3>The "free for 10K" beta play</h3>
+  <p>Give the first 10,000 users free access for 6 months in exchange for feedback. Tata/Jio precedent: get the users hooked first, charge later. The 10K beta cohort becomes both the supply side (content creators) AND the social-proof case studies for paid launch.</p>
+
+  <h3>Avatar-customized landing pages</h3>
+  <p>Not one landing page — one per avatar. Each leads with that avatar's specific pain and use case, then funnels to the same product. Standard SaaS playbook for high-conversion launch.</p>
+</section>
+
+<section id="pricing">
+  <h2><span class="num">08</span>Pricing & Monetization</h2>
+  <p class="section-subtitle">Free-to-paid model with AI features gated to higher tiers — handles the COGS reality.</p>
+
+  <h3>The COGS reality</h3>
+  <p>AI inference is expensive. Current estimate: ~$5 per meeting recording processed. At scale, AI features (Chat with Creator, transcript-to-page generation, page enhancement) become the dominant cost. The pricing model must reflect this — not every user gets unlimited AI for $9/month.</p>
+
+  <h3>Proposed tiers</h3>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="price-tier">Wave 1 launch</div>
+      <div class="price-name">Beta</div>
+      <div class="price-amount">Free</div>
+      <div class="price-period">First 10K users · 6 months</div>
+      <ul class="price-features">
+        <li>All features unlocked</li>
+        <li>Weekly feedback required</li>
+        <li>Lifetime grandfathered pricing post-beta</li>
+      </ul>
+    </div>
+    <div class="pricing-card">
+      <div class="price-tier">Standard</div>
+      <div class="price-name">Pro</div>
+      <div class="price-amount">$19</div>
+      <div class="price-period">/month</div>
+      <ul class="price-features">
+        <li>Unlimited publishing</li>
+        <li>Public profile + outcome pages</li>
+        <li>Hub participation</li>
+        <li>Basic templates</li>
+        <li>Limited AI assists</li>
+      </ul>
+    </div>
+    <div class="pricing-card featured">
+      <div class="price-tier">Most users</div>
+      <div class="price-name">Power+</div>
+      <div class="price-amount">$49</div>
+      <div class="price-period">/month</div>
+      <ul class="price-features">
+        <li>Everything in Pro</li>
+        <li>Chat with Creator AI</li>
+        <li>Meeting → page transcription</li>
+        <li>Premium templates</li>
+        <li>Higher AI usage allowance</li>
+      </ul>
+    </div>
+    <div class="pricing-card">
+      <div class="price-tier">Heavy users</div>
+      <div class="price-name">Studio</div>
+      <div class="price-amount">$99</div>
+      <div class="price-period">/month</div>
+      <ul class="price-features">
+        <li>Everything in Power+</li>
+        <li>Custom domain mapping</li>
+        <li>Team accounts</li>
+        <li>Advanced analytics</li>
+        <li>Unlimited AI usage</li>
+      </ul>
+    </div>
+  </div>
+
+  <p style="font-size: 14px; color: var(--muted); margin-top: 8px;">Pricing reflects the team debate: Marisha proposed $49–$50; Rafay $99 for the top tier; Daniel flagged COGS dependency. Three tiers let us segment by COGS exposure: Pro for users who barely touch AI, Power+ for the meaningful AI use case, Studio for power users with unlimited usage.</p>
+
+  <div class="callout decision">
+    <div class="label">⚠ Decision Required — Subscription Architecture</div>
+    <p><strong>Question:</strong> Should BlinkLife be bundled into Mindvalley membership (one subscription, cancel cancels both), OR separately cancelable as a layer on top?</p>
+    <p><strong>Team's recommendation:</strong> Separately cancelable. Mindvalley as base layer, BlinkLife as add-on. Each can be canceled independently. Reasoning: users buy them for different reasons; bundling forces all-or-nothing churn; component subscriptions reduce total churn risk.</p>
+    <p>This is a CEO/Vishen-level decision since it affects MV's overall membership architecture. Flagged here for resolution before pricing goes live.</p>
+  </div>
+</section>
+
+<section id="execution">
+  <h2><span class="num">09</span>How It Executes</h2>
+  <p class="section-subtitle">The user journey from creator-publishes to new-user-signs-up.</p>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="step-num">STEP 1</div>
+      <div class="step-title">Creator Publishes</div>
+      <div class="step-desc">Inside MV program OR standalone. Toggles page public. Quality gate runs.</div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">STEP 2</div>
+      <div class="step-title">Quality Gate</div>
+      <div class="step-desc">Tier 1 (noindex) or Tier 2 (indexed). Designed template applied.</div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">STEP 3</div>
+      <div class="step-title">Google + AI Engines Index</div>
+      <div class="step-desc">Page ranks on Google AND cited by ChatGPT/Perplexity/Claude.</div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">STEP 4</div>
+      <div class="step-title">Searcher Lands</div>
+      <div class="step-desc">Sees expertise + 2 CTAs + optional AI chat with creator.</div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">STEP 5</div>
+      <div class="step-title">New User Signs Up</div>
+      <div class="step-desc">Begins publishing → loop compounds.</div>
+    </div>
+  </div>
+</section>
+
+<section id="mockup">
+  <h2><span class="num">10</span>What It Looks Like</h2>
+  <p class="section-subtitle">Two reference renderings — the public outcome page (what searchers find) and the profile page (what creators share).</p>
+
+  <div class="mockup">
+    <div class="mockup-header">
+      <div class="mockup-label">Mockup 1 of 2</div>
+      <h4>The Outcome Page — what searchers find</h4>
+    </div>
+    <div class="browser-bar">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="url">blinklife.com/rafay/running-optimized</div>
+    </div>
+    <div class="mockup-content">
+      <div>
+        <div class="article-title">How I Optimized My Running: 90 Days, 47-min Half to 38-min <span class="annotation">Tier 3</span></div>
+        <div class="article-meta">
+          <div class="avatar"></div>
+          <div>
+            <strong style="color: var(--ink);">Rafay</strong> · #1 Contributor · Running Hub · 12 min read
+          </div>
+        </div>
+        <div class="article-body">
+          <p>Over 90 days I went from a 47-minute half-marathon to a 38-minute half. Here's the exact protocol — the heart-rate zones I trained in, the weekly volume curve, the recovery interventions that mattered, and the three weeks where I almost quit.</p>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+          <p style="margin-top: 14px;"><strong style="color:var(--ink);">The 4 phases:</strong></p>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      </div>
+      <div>
+        <div class="sidebar-card">
+          <div class="card-title">Chat with Rafay <span class="annotation" style="background:var(--indigo);">AI Agent</span></div>
+          <div style="color:var(--ink-soft);">Ask him about the protocol. His AI agent answers using his published work.</div>
+          <div class="cta" style="background:var(--indigo);">Start chat</div>
+        </div>
+        <div class="sidebar-card">
+          <div class="card-title">Follow Rafay on BlinkLife <span class="annotation">CTA 1</span></div>
+          <div style="color:var(--ink-soft);">Get his next protocol when he publishes. Free.</div>
+          <div class="cta">Follow Rafay</div>
+        </div>
+        <div class="sidebar-card">
+          <div class="card-title">Browse the Running Hub</div>
+          <div style="color:var(--ink-soft); font-size: 12px;">→ Peptides for runners<br/>→ Hyrox training<br/>→ HRV protocols<br/>→ See full leaderboard</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-cta">
+      <strong>Want to publish your work like this?</strong> <span class="annotation">CTA 2</span>
+      <span class="btn">Start your BlinkLife free</span>
+    </div>
+  </div>
+
+  <div class="mockup profile-mockup">
+    <div class="mockup-header">
+      <div class="mockup-label">Mockup 2 of 2</div>
+      <h4>The Profile Page — what creators share</h4>
+    </div>
+    <div class="browser-bar">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="url">blinklife.com/rafay</div>
+    </div>
+    <div class="profile-hero">
+      <div class="profile-avatar"></div>
+      <div class="profile-info">
+        <h5>Rafay Khan</h5>
+        <div class="creds">Running Coach · Functional Endurance · Mindvalley Longevity Pathway</div>
+        <span class="leaderboard">🏆 #1 Running Hub Contributor</span>
+      </div>
+      <div class="profile-follow">+ Follow</div>
+    </div>
+
+    <div class="outcome-section">
+      <div class="outcome-title">Running Optimization <span class="hub-tag">Longevity Hub</span></div>
+      <div class="page-row">
+        <div><span class="indexed">INDEXED</span>How I Optimized My Running: 90 Days, 47-min Half to 38-min</div>
+        <div class="meta">12 min · 4.2K views</div>
+      </div>
+      <div class="page-row">
+        <div><span class="indexed">INDEXED</span>The 4 Heart-Rate Zones That Built My Base</div>
+        <div class="meta">8 min · 2.1K views</div>
+      </div>
+      <div class="page-row">
+        <div><span class="indexed">INDEXED</span>Live Journal: Day 47 of my 90-Day Run Protocol</div>
+        <div class="meta">5 min · 1.8K views</div>
+      </div>
+    </div>
+
+    <div class="outcome-section">
+      <div class="outcome-title">HRV & Recovery <span class="hub-tag">Longevity Hub</span></div>
+      <div class="page-row">
+        <div><span class="indexed">INDEXED</span>Q&A: How Do I Improve My HRV in 30 Days?</div>
+        <div class="meta">6 min · 3.3K views</div>
+      </div>
+      <div class="page-row">
+        <div><span class="private">PRIVATE</span>My current supplement stack (notes-to-self)</div>
+        <div class="meta">private</div>
+      </div>
+    </div>
+
+    <div class="outcome-section">
+      <div class="outcome-title">Peptide Protocols <span class="hub-tag">Longevity Hub</span></div>
+      <div class="page-row">
+        <div><span class="indexed">INDEXED</span>A 12-Week Peptide Stack for Endurance Athletes</div>
+        <div class="meta">14 min · 5.7K views</div>
+      </div>
+    </div>
+
+    <div class="footer-cta">
+      <strong>Build your own BlinkLife — same setup, your name on it.</strong>
+      <span class="btn">Start free</span>
+    </div>
+  </div>
+
+  <p style="margin-top: 24px;">Key elements visible across both:</p>
+  <ul>
+    <li><strong>Subfolder URL</strong> (<code>blinklife.com/rafay/...</code>) — main domain authority</li>
+    <li><strong>Outcome-based slugs</strong> (<code>/running-optimized</code>) — Google ranks the outcome, not the person</li>
+    <li><strong>Hub leaderboard position</strong> — "#1 Running Hub Contributor" displayed publicly, drives competition</li>
+    <li><strong>Pages organized by outcome cluster</strong> on the profile — easy to share, easy to browse</li>
+    <li><strong>Per-page state visible</strong> — Indexed / Private — user controls what's public</li>
+    <li><strong>Chat with Creator</strong> + dual CTAs on the outcome page</li>
+    <li><strong>"Build your own BlinkLife"</strong> CTA on the profile page closes the growth loop</li>
+  </ul>
+</section>
+
+<section id="metrics">
+  <h2><span class="num">11</span>Core Metrics</h2>
+  <p class="section-subtitle">What we measure across the core loop, the six expansion plays, and the launch waves.</p>
+
+  <h3>Acquisition metrics — Core loop</h3>
+  <div class="metrics">
+    <div class="metric-card">
+      <div class="metric-name">Top Funnel</div>
+      <div class="metric-title">Monthly Organic Sessions</div>
+      <div class="metric-desc">Search-referred sessions across all BlinkLife public pages and hubs.</div>
+      <div class="target">Target M12: <strong>500K+</strong> · M18: <strong>10M+</strong></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Top Funnel</div>
+      <div class="metric-title">Indexed Pages</div>
+      <div class="metric-desc">Pages successfully indexed by Google (Tier 2 + Tier 3).</div>
+      <div class="target">Target M12: <strong>1,000+</strong> indexed</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Mid Funnel</div>
+      <div class="metric-title">Organic Sessions → Signup Rate</div>
+      <div class="metric-desc">% of search visitors creating a BlinkLife account from a public page.</div>
+      <div class="target">Target: <strong>2–4%</strong></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Mid Funnel</div>
+      <div class="metric-title">Creator-Follow Rate</div>
+      <div class="metric-desc">% of search visitors who follow the page's creator.</div>
+      <div class="target">Target: <strong>6–10%</strong></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Bottom Funnel</div>
+      <div class="metric-title">Organic-Attributed Paid Conversions</div>
+      <div class="metric-desc">Free signups converting to a paid tier within 60 days.</div>
+      <div class="target">Target: <strong>12–18%</strong></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Bottom Funnel</div>
+      <div class="metric-title">CAC (organic channel)</div>
+      <div class="metric-desc">Fully-loaded acquisition cost for an organic signup.</div>
+      <div class="target">Target: <strong>&lt; $5</strong> (vs. paid CAC $40–80)</div>
+    </div>
+  </div>
+
+  <h3>Expansion-play metrics</h3>
+  <div class="metrics">
+    <div class="metric-card">
+      <div class="metric-name">Play 01 · Alumni</div>
+      <div class="metric-title">MV Alumni → BlinkLife Creator Conversion</div>
+      <div class="metric-desc">% of active MV students publishing ≥1 public page in 90 days, after BlinkLife is embedded in MV programs.</div>
+      <div class="target">Target M12: <strong>10%+</strong></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Play 02 · GEO</div>
+      <div class="metric-title">AI-Engine Citations / Month</div>
+      <div class="metric-desc">Times BlinkLife content is cited by ChatGPT, Perplexity, Claude, Gemini.</div>
+      <div class="target">Target M12: <strong>10K+/mo</strong></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Play 03 · Q&A</div>
+      <div class="metric-title">Questions Answered by MV Experts</div>
+      <div class="metric-desc">Live, indexed, expert-attributed Q&A pages.</div>
+      <div class="target">Target M12: <strong>100K+</strong></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Play 04 · AI Chat</div>
+      <div class="metric-title">Chat → Signup Conversion</div>
+      <div class="metric-desc">% of "Chat with Creator" sessions converting to a BlinkLife signup.</div>
+      <div class="target">Target: <strong>20%+</strong></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Play 05 · Protocols</div>
+      <div class="metric-title">Active Public Protocols</div>
+      <div class="metric-desc">Live, dated, multi-week creator journals running publicly.</div>
+      <div class="target">Target M12: <strong>100+</strong></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Play 06 · MV Index</div>
+      <div class="metric-title">Tier-1 Citations of MV Index</div>
+      <div class="metric-desc">Citations by major media, academic papers, AI engines per annual release.</div>
+      <div class="target">Target Y1: <strong>500+</strong> · Y3: <strong>5,000+</strong></div>
+    </div>
+  </div>
+
+  <h3>Launch-wave metrics</h3>
+  <div class="metrics">
+    <div class="metric-card">
+      <div class="metric-name">Wave 1</div>
+      <div class="metric-title">Seed Author Activation</div>
+      <div class="metric-desc">MV speakers/authors publishing ≥3 pages in first 30 days.</div>
+      <div class="target">Target: <strong>50 authors</strong> seeded</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Wave 1</div>
+      <div class="metric-title">Beta Cohort Acquisition</div>
+      <div class="metric-desc">Free beta users onboarded in first 90 days.</div>
+      <div class="target">Target: <strong>10,000 users</strong></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Wave 1 → 2</div>
+      <div class="metric-title">Beta → Paid Conversion</div>
+      <div class="metric-desc">% of beta users who pay after the 6-month free period.</div>
+      <div class="target">Target: <strong>15–25%</strong></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Wave 2</div>
+      <div class="metric-title">Avatar Landing Page CVR</div>
+      <div class="metric-desc">Conversion rate per avatar-specific landing page (entrepreneur, speaker, coach, author).</div>
+      <div class="target">Target: <strong>3–6%</strong> per avatar</div>
+    </div>
+  </div>
+
+  <h3>Loop health metrics</h3>
+  <div class="metrics">
+    <div class="metric-card">
+      <div class="metric-name">Loop</div>
+      <div class="metric-title">Pages Published per Active Creator</div>
+      <div class="metric-desc">Higher = more SEO assets per user.</div>
+      <div class="target">Target: <strong>3+ pages</strong> in first 90 days</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Loop</div>
+      <div class="metric-title">Quality Gate Pass Rate</div>
+      <div class="metric-desc">% of public pages reaching Tier 2.</div>
+      <div class="target">Target: <strong>35–55%</strong></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Loop</div>
+      <div class="metric-title">Time-to-First-Indexed-Page</div>
+      <div class="metric-desc">Days between signup and first Tier 2 page.</div>
+      <div class="target">Target: <strong>&lt; 14 days</strong></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-name">Loop</div>
+      <div class="metric-title">Viral Coefficient (K-factor)</div>
+      <div class="metric-desc">New signups generated per existing creator's pages over 90 days.</div>
+      <div class="target">Target: <strong>K &gt; 1</strong> — self-compounding</div>
+    </div>
+  </div>
+
+  <div class="north-star">
+    <div class="eyebrow">North Star Metric</div>
+    <div class="ns-stat">40%</div>
+    <div class="ns-label">of BlinkLife signups attributed to organic search + AI-engine referral · 12 months from public launch</div>
+  </div>
+</section>
+
+<footer class="end">
+  BlinkLife · A Mindvalley Product · Strategic Proposal v3 · June 2026
+</footer>
+
+</div>
+</body>
+</html>
